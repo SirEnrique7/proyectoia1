@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Perfil{% endblock %}
+{% block content %}
+  <section class="profile-header">
+    <div>
+      <h1>Perfil de {{ user_profile.username }}</h1>
+      <p>Correo: {{ user_profile.email }}</p>
+      <p>Publicaciones creadas: {{ total_animals }}</p>
+    </div>
+    <div class="profile-actions">
+      <a class="btn btn-primary" href="{% url 'animal_create' %}">Publicar nueva</a>
+      <a class="btn btn-secondary" href="{% url 'my_posts' %}">Mis publicaciones</a>
+    </div>
+  </section>
+
+  <section class="section-grid">
+    <h2>Mis publicaciones</h2>
+    <div class="grid">
+      {% for a in animals %}
+        <article class="card card-small">
+          {% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.breed }}">{% endif %}
+          <div class="card-body">
+            <span class="tag">{{ a.get_species_display }}</span>
+            <h3>{{ a.breed }}</h3>
+            <p>{{ a.location }} • {{ a.age }}</p>
+            <a class="btn btn-sm" href="{% url 'animal_detail' a.pk %}">Ver</a>
+          </div>
+        </article>
+      {% empty %}
+        <p>No has publicado ningún animal todavía.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

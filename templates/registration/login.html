@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+  <section class="auth-card">
+    <h1>Iniciar sesión</h1>
+    <p>Accede para publicar y ver información completa de cada adopción.</p>
+    <form method="post" class="form-card">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Entrar</button>
+    </form>
+  </section>
+{% endblock %}

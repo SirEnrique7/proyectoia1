@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Adopta un compañero fiel</h1>
+      <p>Explora perros y gatos listos para encontrar un hogar lleno de amor. Crear tu publicación es fácil y rápido.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{% url 'animal_list' %}">Ver publicaciones</a>
+        {% if request.user.is_authenticated %}
+          <a class="btn btn-secondary" href="{% url 'animal_create' %}">Publicar un animal</a>
+        {% else %}
+          <a class="btn btn-secondary" href="#" id="btn-publish">Publicar un animal</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <section class="section-grid">
+    <h2>Publicaciones recientes</h2>
+    <div class="grid">
+      {% for a in recent %}
+        <article class="card">
+          {% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.breed }}">{% endif %}
+          <div class="card-body">
+            <span class="tag">{{ a.get_species_display }}</span>
+            <h3>{{ a.breed }}</h3>
+            <p>{{ a.location }} • {{ a.age }} • {{ a.size }}</p>
+            <a class="btn btn-sm" href="{% url 'animal_detail' a.pk %}" data-protected="true">Ver detalles</a>
+          </div>
+        </article>
+      {% empty %}
+        <p>No hay publicaciones aún.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

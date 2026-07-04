@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Sesión cerrada{% endblock %}
+{% block content %}
+  <section class="auth-card">
+    <h1>Sesión cerrada</h1>
+    <p>Has cerrado sesión correctamente. Vuelve al inicio o inicia sesión para continuar.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'home' %}">Ir al inicio</a>
+      <a class="btn btn-secondary" href="{% url 'login' %}">Iniciar sesión</a>
+    </div>
+  </section>
+{% endblock %}

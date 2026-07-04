@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Detalle{% endblock %}
+{% block content %}
+  <article class="detail">
+    {% if animal.image %}<img src="{{ animal.image.url }}" alt="{{ animal.breed }}">{% endif %}
+    <div>
+      <h2>{{ animal.get_species_display }} - {{ animal.breed }}</h2>
+      <p><strong>Ubicación:</strong> {{ animal.location }}</p>
+      <p><strong>Años:</strong> {{ animal.age }}</p>
+      <p><strong>Tamaño:</strong> {{ animal.size }}</p>
+      <p><strong>Salud:</strong> {{ animal.health_conditions }}</p>
+      <p><strong>Cuidados:</strong> {{ animal.care }}</p>
+      <p><strong>Publicado por:</strong> {{ animal.owner.username }}</p>
+      <div class="hero-actions">
+        {% if request.user == animal.owner %}
+          <a class="btn btn-secondary" href="{% url 'animal_update' animal.pk %}">Editar</a>
+          <a class="btn btn-danger" href="{% url 'animal_delete' animal.pk %}">Eliminar</a>
+        {% endif %}
+        <a class="btn btn-primary" href="javascript:history.back()">Volver</a>
+      </div>
+    </div>
+  </article>
+{% endblock %}

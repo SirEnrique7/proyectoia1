@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Mis publicaciones{% endblock %}
+{% block content %}
+  <section class="section-grid">
+    <div class="section-header">
+      <div>
+        <h1>Mis publicaciones</h1>
+        <p>Administra tus animales, edítalos o crea publicaciones nuevas.</p>
+      </div>
+      <a class="btn btn-primary" href="{% url 'animal_create' %}">Publicar nuevo</a>
+    </div>
+
+    <div class="grid">
+      {% for a in animals %}
+        <article class="card">
+          {% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.breed }}">{% endif %}
+          <div class="card-body">
+            <span class="tag">{{ a.get_species_display }}</span>
+            <h3>{{ a.breed }}</h3>
+            <p>{{ a.location }} • {{ a.age }} años</p>
+            <div class="hero-actions">
+              <a class="btn btn-sm btn-primary" href="{% url 'animal_detail' a.pk %}">Ver</a>
+              <a class="btn btn-sm btn-secondary" href="{% url 'animal_update' a.pk %}">Editar</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <p>No tienes publicaciones aún. Empieza creando una nueva.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
